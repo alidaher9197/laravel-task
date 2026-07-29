@@ -12,7 +12,8 @@ class MemberController extends Controller
      */
     public function index()
     {
-        //
+        $members = Member::all();
+        return $members;    
     }
 
     /**
@@ -45,5 +46,14 @@ class MemberController extends Controller
     public function destroy(Member $member)
     {
         //
+    }
+    public function searchById($id)
+    {
+        $member = Member::find($id);
+        if ($member) {
+            return response()->json($member);
+        } else {
+            return response()->json(['message' => 'Member not found'], 404);
+        }
     }
 }

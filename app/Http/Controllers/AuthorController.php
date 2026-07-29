@@ -12,7 +12,8 @@ class AuthorController extends Controller
      */
     public function index()
     {
-        //
+        $authors = Author::all();
+        return $authors;
     }
 
     /**
@@ -45,5 +46,14 @@ class AuthorController extends Controller
     public function destroy(Author $author)
     {
         //
+    }
+    public function searchById($id)
+    {
+        $author = Author::find($id);
+        if ($author) {
+            return response()->json($author);
+        } else {
+            return response()->json(['message' => 'Author not found'], 404);
+        }
     }
 }
