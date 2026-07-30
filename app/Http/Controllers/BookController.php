@@ -28,9 +28,15 @@ class BookController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Book $book)
+    public function show($id)
     {
-        //
+        $book = Book::with('author')->find($id);
+        if ($book) {
+            return response()->json($book);
+        } else {
+            return response()->json(['message' => 'Book not found'], 404);
+        }
+        
     }
 
     /**
@@ -49,13 +55,10 @@ class BookController extends Controller
         //
     }
 
-    public function searchById($id)
+    public function priceLess(float $price)
     {
-        $book = Book::with('author')->find($id);
-        if ($book) {
-            return response()->json($book);
-        } else {
-            return response()->json(['message' => 'Book not found'], 404);
-        }
+        $books = Book::where('price', '<', $price)->get();
+        return response()->json($books);
     }
+    
 }

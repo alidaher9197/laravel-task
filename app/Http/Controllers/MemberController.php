@@ -27,9 +27,14 @@ class MemberController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Member $member)
+    public function show($id)
     {
-        //
+        $member = Member::find($id);
+        if ($member) {
+            return response()->json($member);
+        } else {
+            return response()->json(['message' => 'Member not found'], 404);
+        }
     }
 
     /**
